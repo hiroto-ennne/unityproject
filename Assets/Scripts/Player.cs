@@ -1,12 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using static UnityEngine.EventSystems.StandaloneInputModule;
+//using UnityEngine.InputSystem;
+//using static UnityEngine.EventSystems.StandaloneInputModule;
 
 public class Player : MonoBehaviour
 {
-    private InputAction _inputMove;
+    //private InputAction _inputMove;
 
     // Start is called before the first frame update
     void Start()
@@ -18,8 +18,10 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        float speed = 8.0f; //1•bŠÔ‚É3D‹óŠÔ‚ð1ˆÚ“®‚·‚é
+
         float x = Input.GetAxisRaw("Horizontal");
-        this.transform.position -= Vector3.left * x * 0.1f;
+        this.transform.position -= Vector3.left * x * speed * Time.deltaTime;
     }
 
     void OnCollisionEnter(Collision collision)
