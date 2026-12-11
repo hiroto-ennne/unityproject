@@ -19,6 +19,11 @@ public class Cube : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
+        var layerName = LayerMask.LayerToName(collision.gameObject.layer);
+        if (layerName == "Block")
+        {
+            return;
+        }
         GameObject textui = GameObject.Find("Score");
         int score = int.Parse(textui.GetComponent<TextMeshProUGUI>().text);
         score += 100;

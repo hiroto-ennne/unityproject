@@ -8,6 +8,8 @@ public class Player : MonoBehaviour
 {
     //private InputAction _inputMove;
 
+    public GameObject resetUI;
+    private bool isGameover = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,11 +24,19 @@ public class Player : MonoBehaviour
 
         float x = Input.GetAxisRaw("Horizontal");
         this.transform.position -= Vector3.left * x * speed * Time.deltaTime;
+
+        var ball = GameObject.Find("Ball");
+        if ((ball.transform.position.y < 2) && !isGameover)
+        {
+            isGameover = true;
+            Instantiate(resetUI);
+        }
     }
 
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.name == "Ball")
+        var layerName = LayerMask.LayerToName(collision.gameObject.layer);
+        if (layerName == "Ball")
         {
             Vector3 v = collision.rigidbody.velocity;
             Vector3 ballv = Vector3.Normalize(new Vector3(v.x, 1, 1));
